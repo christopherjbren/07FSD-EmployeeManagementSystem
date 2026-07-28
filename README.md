@@ -55,6 +55,7 @@ This project was developed to satisfy the requirements of the Employee Managemen
 
 ## Architecture
 
+```text
 07FSD-EmployeeManagementSystem/
 │
 ├── client/                         React/Vite/Tailwind frontend
@@ -110,6 +111,7 @@ This project was developed to satisfy the requirements of the Employee Managemen
 │   └── EMS.postman_collection.json
 ├── README.md
 └── .gitignore
+```
 
 ## Installation
 
@@ -131,7 +133,6 @@ Report: http://localhost:5000/reports/employees
 
 | Method | Endpoint | Purpose | Expected success |
 |---|---|---|---|
-
 | GET |	/api/employees | Retrieve all employees | 200 |
 | GET | /api/employees/:id | Retrieve one employee | 200 |
 | POST| /api/employees | Create an employee | 201 |
