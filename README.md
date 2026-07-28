@@ -55,17 +55,61 @@ This project was developed to satisfy the requirements of the Employee Managemen
 
 ## Architecture
 
-React (Vite + Tailwind)
-↓
-Axios
-↓
-Express API
-├─ Routes
-├─ Controllers
-├─ Middleware
-├─ Repository
-├─ EJS Views
-└─ employees.json
+07FSD-EmployeeManagementSystem/
+│
+├── client/                         React/Vite/Tailwind frontend
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── EmployeeForm.jsx
+│   │   │   ├── EmployeeTable.jsx
+│   │   │   ├── Header.jsx
+│   │   │   └── ConfirmDialog.jsx
+│   │   ├── services/
+│   │   │   └── employeeApi.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env
+│   ├── vite.config.js
+│   └── package.json
+│
+├── server/
+│   ├── controllers/
+│   │   └── employeeController.js
+│   ├── data/
+│   │   └── employees.json
+│   ├── middleware/
+│   │   ├── errorHandler.js
+│   │   ├── requestLogger.js
+│   │   └── validateEmployee.js
+│   ├── repositories/
+│   │   └── employeeRepository.js
+│   ├── routes/
+│   │   ├── employeeApiRoutes.js
+│   │   └── viewRoutes.js
+│   ├── utils/
+│   │   └── AppError.js
+│   ├── views/
+│   │   ├── employees.ejs
+│   │   └── error.ejs
+│   ├── app.js
+│   ├── server.js
+│   ├── .env
+│   └── package.json
+│
+├── cypress/
+│   ├── e2e/
+│   │   ├── employee-crud.cy.js
+│   │   └── ejs-report.cy.js
+│   └── fixtures/
+│       └── employees.json
+│
+├── cypress.config.js
+├── package.json
+├── postman/
+│   └── EMS.postman_collection.json
+├── README.md
+└── .gitignore
 
 ## Installation
 
@@ -83,17 +127,18 @@ Health: http://localhost:5000/api/health
 
 Report: http://localhost:5000/reports/employees
 
-## API
+## API/CRUD Endpoints
 
-GET /api/employees
+| Method | Endpoint | Purpose | Expected success |
+|---|---|---|---|
 
-GET /api/employees/:id
+| GET |	/api/employees | Retrieve all employees | 200 |
+| GET | /api/employees/:id | Retrieve one employee | 200 |
+| POST| /api/employees | Create an employee | 201 |
+| PUT | /api/employees/:id | Replace/update an employee | 200 |
+| DELETE | /api/employees/:id | Delete an employee | 200 |
 
-POST /api/employees
-
-PUT /api/employees/:id
-
-DELETE /api/employees/:id
+Express routes are defined using HTTP-method handlers such as get, post, put, and delete, and modular routers can be mounted on a path.
 
 ## Testing
 
