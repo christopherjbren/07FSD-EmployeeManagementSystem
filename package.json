@@ -1,0 +1,25 @@
+{
+  "name": "07FSD-EmployeeManagementSystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Employee Management System using React, Vite, Tailwind CSS, Node, Express, EJS, JSON file storage, Postman, and Cypress.",
+  "scripts": {
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test:e2e": "start-server-and-test dev http://localhost:5173 cypress:run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.4",
+    "cypress": "^15.19.0",
+    "start-server-and-test": "^3.0.11"
+  }
+}
